@@ -90,6 +90,23 @@ def position_window(window_id, position):
     return True
 
 
+def get_windows_by_workspace():
+    """Return a dict of workspace (0-indexed) -> list of window IDs."""
+    result = {}
+    output = run_command("wmctrl -l")
+    for line in output.split('\n'):
+        if not line.strip():
+            continue
+        parts = line.split(None, 3)
+        if len(parts) >= 3:
+            window_id = parts[0]
+            workspace_num = int(parts[1])
+            if workspace_num not in result:
+                result[workspace_num] = []
+            result[workspace_num].append(window_id)
+    return result
+
+
 def launch_and_place(command, workspace, position, cwd):
     """Launch a command, move its window to a workspace, and position it.
 

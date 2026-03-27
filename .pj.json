@@ -1,11 +1,18 @@
 {
   "workspaces": {
+    "1": [
+      {"name": "terminal-left", "command": "gnome-terminal claude", "position": "left"},
+      {"name": "terminal-right", "command": "gnome-terminal claude", "position": "right"}
+    ],
     "2": [
-      {
-        "name": "terminal",
-        "command": "gnome-terminal",
-        "position": "maximize"
-      }
+      {"name": "terminal", "command": "gnome-terminal", "position": "left"},
+      {"name": "chrome", "command": "google-chrome --new-window", "position": "right"}
+    ],
+    "3": [
+      {"name": "localhost", "command": "google-chrome --new-window http://localhost:3000", "position": "maximize"}
+    ],
+    "4": [
+      {"name": "github", "command": "google-chrome --new-window https://github.com/BSchoolland/pj", "position": "maximize"}
     ]
   }
 }
