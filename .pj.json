@@ -1,0 +1,11 @@
+{
+  "workspaces": {
+    "2": [
+      {
+        "name": "terminal",
+        "command": "gnome-terminal",
+        "position": "maximize"
+      }
+    ]
+  }
+}
